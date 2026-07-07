@@ -1,0 +1,39 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: EmailNotificationMicroservice
+
+    # 1. BAZAGA ULANISH SOZLAMALARI (Datasource)
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: user
+    password: user
+
+    # 2. HIBERNATE VA JPA SOZLAMALARI
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update # Jadval avtomat yaratilishi va yangilanishi uchun
+    show-sql: true     # Baza bilan bo'ladigan barcha SQL so'rovlarni konsolda ko'rish uchun
+
+    # 3. H2 WEB CONSOLE (Brauzerda bazani jonli ko'rish oynasi)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console # Brauzerdan kiradigan yo'lak (path)
+
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092, localhost:9094, localhost:9096
+#      group-id: product-created-events
+
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer           ## Bu sozlama KafkaConsumerConfiguration da sozlandi
+#      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer   ## Bu sozlama KafkaConsumerConfiguration da sozlandi
+
+      properties:
+        spring.json.trusted.packages: "uz.urinov.ws.core" ## spring.json.trusted.packages: "*"
+consumer:
+  group-id: product-created-events  # mustaqil sozlash Spring bootda nazoratni o'z gozgan java codlarga olish

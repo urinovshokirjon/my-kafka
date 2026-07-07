@@ -1,0 +1,13 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: DepositService
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: amount-deposit-event
+      isolation-level: READ_COMMITTED
+      properties:
+        spring.json.trusted.packages: "uz.urinov.ws.core.*"

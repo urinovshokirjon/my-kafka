@@ -1,0 +1,23 @@
+
+spring:
+  application:
+    name: ProductsMicroservice
+
+  kafka:
+    producer: # Kafkaga xabar yuboruvchi (Producer) qismi sozlamalari
+      bootstrap-servers: localhost:9092, localhost:9094, localhost:9096 # Kafka serverlarining manzillari (barcha 3 broker)
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer  # Xabarning kalitini (Key) Kafkaga tushunarli bayt/matn ko'rinishiga o'tkazib beradi
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer  # Java obyektini (Value) avtomatik ravishda JSON formatiga o'girib yuboradi
+      acks: all  # Eng yuqori xavfsizlik: xabarni barcha sinxron brokerlar yozib olmaguncha "muvaffaqiyatli" demaydi
+      properties:
+        delivery.timeout.ms: 120000 # JAMI KUTISH: Xabarni yuborish jarayoni (barcha qayta urinishlar bilan birga) maksimal 2 daqiqa davom etadi. Shu vaqtdan o'tsa xatolik (Exception) beradi.
+        linger.ms: 0                # KUTMASLIK: Xabarlarni "pachka" qilib yig'ib o'tirmaydi, kelishi bilan darhol jo'natadi (tezlik yuqori bo'ladi).
+        request.timeout.ms: 30000   # BITTA SO'ROV VAQTI: Bitta brokerga xabar jo'natgach, undan javob kelishini eng ko'pi bilan 30 soniya kutadi.
+        # --- YANGI QO'SHILGAN SOZLAMALAR ---
+        enable.idempotence: true                 # DUPLIKATLARNI OLDINI OLISH: Tarmoq uzilib xabar qayta jo'natilganda (retry), Kafka uni ikkinchi marta yozib qo'ymasligini (faqat 1 marta yozishni) kafolatlaydi.
+        max.in.flight.requests.per.connection: 5 # PARALLEL JO'NATISH: Tezlikni oshirish uchun javob (ack) kutmasdan birdaniga 5 tagacha xabarni havodan jo'natishga ruxsat beradi. (Idempotence bilan birga tartibni buzmay ishlaydi).
+#      retries: 10 # 2147483647
+#      properties:
+#        retry.backoff.ms: 1000
+server:
+  port: 8080

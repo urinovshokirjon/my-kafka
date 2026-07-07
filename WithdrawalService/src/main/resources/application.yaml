@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: WithdrawalService
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: amount-widthrawal-event
+      isolation-level: READ_COMMITTED
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: uz.urinov.ws.core.*
+
+server:
+  port: 8084
